@@ -8,6 +8,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final int stok = 0;
+    final String kategori = 'ATK';
 
     return MaterialApp(
       home: Scaffold(
@@ -15,9 +16,10 @@ class MyApp extends StatelessWidget {
           title: const Text('Koperasi Sekolah'),
         ),
         body: Card(
+          elevation: 4,
           margin: const EdgeInsets.all(12),
           child: ListTile(
-            leading: const Icon(Icons.inventory_2),
+            leading: const Icon(Icons.menu_book),
             title: const Text(
               'Buku tulis',
               style: TextStyle(

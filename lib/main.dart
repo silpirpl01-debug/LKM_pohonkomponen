@@ -7,27 +7,34 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final int stok = 0;
+
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(
           title: const Text('Koperasi Sekolah'),
+        ),
+        body: Card(
+          margin: const EdgeInsets.all(12),
+          child: ListTile(
+            leading: const Icon(Icons.inventory_2),
+            title: const Text(
+              'Buku tulis',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-        body: Container(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('Buku Tulis'),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: const [
-                    Text('Anggota: Rp3.000'),
-                    Text('Umum: Rp3.500'),
-                  ]
-                )
-              ],
-            )
+            subtitle: const Text(
+              'Anggota Rp3.000 | Umum Rp3.500',
+            ),
+            trailing: Text(
+              'Stok ' + stok.toString(),
+              style: TextStyle(
+                color: stok == 0 ? Colors.red : Colors.black,
+              ),
+            ),
+          ),
         ),
       ),
     );

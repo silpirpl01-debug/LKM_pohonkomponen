@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'barang_card.dart';
-
 void main() {
   runApp(const MyApp());
 }
-
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
-
   static const List<Map<String, dynamic>> daftarBarang = [
     {
       'nama': 'Buku Tulis',
@@ -80,33 +77,77 @@ class MyApp extends StatelessWidget {
       'kategori': 'Aksesoris',
     },
   ];
-
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+class _MyAppState extends State<MyApp> {
+  late TextEditingController _controller;
+  String kataCari = '';
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
-    final barangTersedia =
-        daftarBarang.where((barang) => barang['stok'] > 0).toList();
-
+    // Hanya menampilkan barang yang stoknya lebih dari 0
+    final barangTersedia = MyApp.daftarBarang
+        .where((barang) => barang['stok'] > 0)
+        .toList();
+    // Menyaring barang berdasarkan kata yang diketik
+    final hasilCari = barangTersedia
+        .where(
+          (barang) => barang['nama']
+              .toLowerCase()
+              .contains(kataCari),
+        )
+        .toList();
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
           title: const Text('Koperasi Sekolah'),
         ),
-        body: ListView.builder(
-          itemCount: barangTersedia.length,
-          itemBuilder: (context, index) {
-            final barang = barangTersedia[index];
-
-            return BarangCard(
-              nama: barang['nama'],
-              hargaAnggota: barang['anggota'],
-              stok: barang['stok'],
-              kategori: barang['kategori'],
-
-              // Barang dengan stok sedikit akan disorot
-              sorot: barang['stok'] <= 15,
-            );
-          },
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: TextField(
+                controller: _controller,
+                decoration: const InputDecoration(
+                  hintText: 'Cari barang...',
+                  prefixIcon: Icon(Icons.search),
+                  border: OutlineInputBorder(),
+                ),
+                onChanged: (nilai) {
+                  setState(() {
+                    kataCari = nilai.toLowerCase().trim();
+                  });
+                },
+              ),
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemCount: hasilCari.length,
+                itemBuilder: (context, index) {
+                  final barang = hasilCari[index];
+                  return BarangCard(
+                    nama: barang['nama'],
+                    hargaAnggota: barang['anggota'],
+                    stok: barang['stok'],
+                    kategori: barang['kategori'],
+                    // Barang dengan stok sedikit akan disorot
+                    sorot: barang['stok'] <= 15,
+                  );
+                },
+              ),
+            ),
+          ],
         ),
       ),
     );

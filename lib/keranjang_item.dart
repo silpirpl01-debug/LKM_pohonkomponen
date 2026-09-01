@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class KeranjangItem extends StatelessWidget {
+class KeranjangItem extends StatefulWidget {
   final int stok;
   final int harga;
   final int jumlah;
@@ -13,8 +13,29 @@ class KeranjangItem extends StatelessWidget {
   });
 
   @override
+  State<KeranjangItem> createState() => _KeranjangItemState();
+}
+
+class _KeranjangItemState extends State<KeranjangItem> {
+  late int jumlah;
+
+  @override
+  void initState() {
+    super.initState();
+    print('initState dipanggil');
+    jumlah = widget.jumlah;
+  }
+
+  @override
+  void dispose() {
+    print('dispose dipanggil');
+    super.dispose();
+  }
+  @override
   Widget build(BuildContext context) {
-    int totalHarga = jumlah * harga;
+    print('build dipanggil');
+
+    int totalHarga = jumlah * widget.harga;
 
     return Row(
       mainAxisSize: MainAxisSize.min,

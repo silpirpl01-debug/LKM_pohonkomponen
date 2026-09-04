@@ -10,7 +10,7 @@ class MyApp extends StatefulWidget {
 
   static const List<Map<String, dynamic>> daftarBarang = [
     {
-      'nama': 'Buku Tulis',
+      'nama': 'Buku Tulis Bergaris 58 Lembar Sampul Tebal Sekolah',
       'anggota': 3000,
       'umum': 3500,
       'stok': 40,
@@ -109,10 +109,11 @@ class _MyAppState extends State<MyApp> {
         .where((barang) => barang['stok'] > 0)
         .toList();
 
-    // Menyaring barang berdasarkan kata yang diketik
+    // Menyaring barang berdasarkan kata pencarian
     final hasilCari = barangTersedia
         .where(
           (barang) => barang['nama']
+              .toString()
               .toLowerCase()
               .contains(kataCari),
         )
@@ -120,19 +121,17 @@ class _MyAppState extends State<MyApp> {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-
       home: Scaffold(
         appBar: AppBar(
           title: const Text('Koperasi Sekolah'),
         ),
-
         body: Column(
           children: [
             // Menampilkan lebar layar
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'Lebar layar: ${MediaQuery.of(context).size.width}',
+                'Lebar layar: ${MediaQuery.of(context).size.width.toStringAsFixed(0)}',
               ),
             ),
 
@@ -154,7 +153,7 @@ class _MyAppState extends State<MyApp> {
               ),
             ),
 
-            // Daftar barang
+            // Daftar barang responsif
             Expanded(
               child: LayoutBuilder(
                 builder: (context, constraints) {
@@ -170,28 +169,21 @@ class _MyAppState extends State<MyApp> {
                     kolom = 2;
                   }
 
-                  // Layar besar / Windows
+                  // Layar besar
                   else {
                     kolom = 3;
                   }
 
                   return GridView.builder(
                     padding: const EdgeInsets.all(16),
-
                     gridDelegate:
                         SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: kolom,
-
                       crossAxisSpacing: 16,
-
                       mainAxisSpacing: 16,
-
-                      // Ukuran kartu
                       childAspectRatio: 2.2,
                     ),
-
                     itemCount: hasilCari.length,
-
                     itemBuilder: (context, index) {
                       final barang = hasilCari[index];
 
@@ -200,8 +192,6 @@ class _MyAppState extends State<MyApp> {
                         hargaAnggota: barang['anggota'],
                         stok: barang['stok'],
                         kategori: barang['kategori'],
-
-                        // Stok <= 15 akan disorot
                         sorot: barang['stok'] <= 15,
                       );
                     },

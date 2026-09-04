@@ -31,27 +31,40 @@ class _KeranjangItemState extends State<KeranjangItem> {
     print('dispose dipanggil');
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     print('build dipanggil');
 
-    int totalHarga = jumlah * widget.harga;
+    final totalHarga = jumlah * widget.harga;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         IconButton(
           icon: const Icon(Icons.remove),
-          onPressed: () {},
+          onPressed: jumlah > 0
+              ? () {
+                  setState(() {
+                    jumlah--;
+                  });
+                }
+              : null,
         ),
 
         Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(jumlah.toString()),
+            Text(
+              '$jumlah',
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             Text(
               'Rp$totalHarga',
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 11,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -60,7 +73,13 @@ class _KeranjangItemState extends State<KeranjangItem> {
 
         IconButton(
           icon: const Icon(Icons.add),
-          onPressed: () {},
+          onPressed: jumlah < widget.stok
+              ? () {
+                  setState(() {
+                    jumlah++;
+                  });
+                }
+              : null,
         ),
       ],
     );
